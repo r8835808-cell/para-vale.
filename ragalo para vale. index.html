@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Vale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f5d6de;
+      color: #2b1d22;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.75;
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 84px;
+    }
+
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      margin: 0 0 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e3b3c1;
+      color: #6b2f43;
+    }
+
+    /* Reproductor visual inspirado en la imagen de referencia */
+    .music-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      padding: 24px 22px 22px;
+      margin-bottom: 30px;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 14px 34px rgba(107, 47, 67, 0.18);
+      background:
+        linear-gradient(180deg, rgba(10, 46, 86, 0.72), rgba(13, 39, 74, 0.88)),
+        url('portada-me-rehuso.jpg') center / cover no-repeat;
+    }
+
+    .music-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 214, 155, 0.88);
+      margin-bottom: 16px;
+    }
+
+    .vinyl-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .cover-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      flex-shrink: 0;
+    }
+
+    .vinyl-disc {
+      position: absolute;
+      top: 10px;
+      right: -68px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, #c84b31 0 18%, #18181b 19% 21%, #27272a 22% 58%, #141416 60% 100%);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      transition: transform 0.3s ease;
+    }
+
+    .music-card.playing .vinyl-disc {
+      animation: spinDisc 9s linear infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .cover-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+
+    .track-heading {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .track-name {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .track-artist {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .fotos {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .fotos {
+        grid-template-columns: 1fr;
+      }
+      .cover-wrap {
+        width: 175px;
+        height: 175px;
+      }
+      .vinyl-disc {
+        width: 158px;
+        height: 158px;
+        right: -56px;
+      }
+    }
+
+    .foto-card {
+      background: #fff2f6;
+      border: 1px solid #e3b3c1;
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+    }
+
+    .foto-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    article.carta {
+      background: #fff2f6;
+      border: 1px solid #e3b3c1;
+      border-radius: 12px;
+      padding: clamp(24px, 5vw, 48px);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+    }
+
+    article.carta p {
+      margin: 0 0 1.2em;
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid #ecc6d1;
+      margin: 2em 0;
+    }
+
+    .cita {
+      border-left: 3px solid #d97a99;
+      padding-left: 14px;
+      color: #783c50;
+      font-style: italic;
+    }
+
+    .despedida {
+      margin-top: 1.8em;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Para Vale</h1>
+
+    <section id="musicCard" class="music-card" aria-label="Música">
+      <div class="music-top-meta">
+        <span>·20 06 22</span>
+        <span>SPOTIFY</span>
+      </div>
+
+      <div class="vinyl-stage">
+        <div class="cover-wrap">
+          <div class="vinyl-disc" aria-hidden="true"></div>
+          <img class="cover-img" src="WhatsApp Image 2026-12-21 at 2.15.30 PM.jpeg" alt="Portada de Me rehúso — Danny Ocean" />
+        </div>
+      </div>
+
+      <div class="track-heading">
+        <div class="track-name">me rehúso</div>
+        <div class="track-artist">Danny Ocean</div>
+      </div>
+
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <div id="progressWrap" class="progress-wrap" aria-label="Progreso">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <span id="durationTime">0:00</span>
+      </div>
+
+      <div class="controls-row">
+        <button id="restartBtn" class="icon-btn" type="button" aria-label="Reiniciar">⏮</button>
+        <button id="playBtn" class="play-btn" type="button" aria-label="Reproducir o pausar">❚❚</button>
+        <button id="forwardBtn" class="icon-btn" type="button" aria-label="Adelantar 15 segundos">⏭</button>
+      </div>
+
+      <audio id="audio" autoplay preload="auto">
+        <source src="Danny Ocean - Me Rehúso (Official Audio).mp3" type="audio/mpeg" />
+      </audio>
+    </section>
+
+    <section class="fotos" aria-label="Fotos de Vale">
+      <div class="foto-card"><img src="WhatsApp Image 2026-12-21 at 1.45.30 PM (1).jpeg"  /></div>
+      <div class="foto-card"><img src="WhatsApp Image 2026-12-21 at 1.45.30 PM (2).jpeg"  /></div>
+      <div class="foto-card"><img src="WhatsApp Image 2026-12-21 at 1.45.30 PM (3).jpeg"  /></div>
+      <div class="foto-card"><img src="WhatsApp Image 2026-12-21 at 1.45.30 PM.jpeg"  /></div>
+    </section>
+
+    <article class="carta">
+      <p>Hola, Vale. ¿Qué tal, cómo estás? Un gusto saludarte.</p>
+      <p>Primero que nada, quiero decirte que estoy muy orgulloso de ti por haberte graduado de bachillerato y por haber logrado entrar a la universidad. Créeme que, desde lejos, aplaudo cada uno de tus logros y me alegra muchísimo saber todo lo que has conseguido.</p>
+      <p>Sé que probablemente te sorprenderá recibir un mensaje mío, especialmente después de tanto tiempo sin hablar y por estas fechas, pero quería sincerarme contigo sobre algunas cosas que llevo guardadas desde hace mucho tiempo aproximadamente 1 año 7 meses. Para ello, quisiera contarte una pequeña historia.</p>
+      <p>En mayo del año pasado me encontraba bastante mal, tanto de salud como sentimentalmente. Sin embargo, jamás dejé de valorar la amistad que tenía contigo. Cada vez que te veía, por alguna razón, me sentía mejor. Recuerdo mucho aquella frase que me dijiste:</p>
+      <p class="cita">«Tú no aprendes a estar solo».</p>
+      <p>En ese momento quizás no comprendí completamente tus palabras, pero con el tiempo adquirieron un significado especial para mí.</p>
+      <p>Tú fuiste la segunda persona a la que comencé a hablarle en el instituto; la primera fue Byron. Para mí fue increíble poder entablar una amistad con una chica tan callada y tan linda como tú. Desde el principio nos volvimos muy unidos: íbamos a comer juntos, hacíamos tareas, compartíamos actividades y procurábamos estar en los mismos grupos.</p>
+      <p>La verdad, me hacía muy feliz tener una amistad así, alguien que me escuchara, me comprendiera y me ayudara a sentirme mejor. Pero, con el paso de los días, comencé a sentir algo diferente. Por junio o julio comprendí lo que estaba sucediendo: me había enamorado de ti.</p>
+      <p>No sé si para ti pueda parecer un error, pero jamás me arrepentiré de haber sentido algo tan bonito por ti. Quizás el error fue permitirle a mi corazón enamorarse de alguien con quien tenía una amistad tan especial. Desde que comprendí lo que sentía, comencé a mirarte de una manera diferente. Y aunque tenía muchísimas ganas de decírtelo, el miedo a perder tu amistad siempre pudo más que mi valentía.</p>
+      <p>Creo que era bastante evidente lo que sentía. Mis compañeros me decían que se me notaba en la mirada cada vez que te veía. Recuerdo incluso aquel día en que fuimos a comer y te manchaste la mejilla. Tomé una servilleta y te limpié con mis propias manos. Quizás para ti fue un gesto sencillo, pero para mí significó muchísimo. Me puse demasiado nervioso porque nunca había sido así de atento con alguien.</p>
+      <p>Hay una fecha que recuerdo especialmente: el 11 de octubre de 2025. Ese día escribí una carta de casi seis páginas en la que había decidido expresarte todo lo que sentía. Finalmente quería reunir el valor para confesarte mi amor, aun teniendo miedo de perder tu amistad o de recibir una respuesta que no esperaba.</p>
+      <p>Sin embargo, las cosas no salieron como imaginaba. Comencé a notar que estabas más cerca de Anthony y, aunque sabía que no tenía ningún derecho a reclamarte nada, no te voy a mentir, sentí celos. Recuerdo que un día, cuando te acompañaba hasta La Norteña, llevaba aquella carta conmigo. Pero, entre la tristeza, los celos y el enojo que sentía, terminé rompiéndola frente a ti y tirándola a la basura. No sé si todavía recuerdas aquel momento, pero yo sí.</p>
+
+      <hr />
+
+      <p>Después de eso, nuestra amistad comenzó a distanciarse y fue algo que me afectó muchísimo. Eras una de las mejores amistades que tenía y sentir que poco a poco te alejabas de mí me hizo bastante daño.</p>
+      <p>Más adelante me enteré por otra persona de que posiblemente te cambiarías de institución. Me dolió muchísimo no haberlo sabido por ti. Pensé que, después de todo lo que habíamos compartido, al menos tendrías la confianza de contármelo personalmente. Recuerdo que ese día llegué a mi casa, entré a mi habitación, me encerré y comencé a llorar. Me costó muchísimo aceptar que ya no estarías en el instituto, pero finalmente comprendí que era una decisión tuya y que debía respetarla.</p>
+      <p>Llegó 2026 y, desde el primer día de clases, sentí tu ausencia. Me dolió no verte sentada en aquel pupitre donde acostumbrabas estar junto a mí. Los primeros meses fueron bastante difíciles. Enero, febrero y marzo los pasé extrañándote muchísimo.</p>
+      <p>Y aquí quiero retomar aquella frase que me dijiste: «Tú no aprendes a estar solo». Quiero que sepas que, desde que terminé mi relación anterior con Diana Gabriela, aprendí a estar solo. Durante todo ese tiempo no busqué a nadie ni tuve interés sentimental en otra persona. Para que tengas una idea, desde mayo de 2025 hasta esta fecha, he aprendido a estar solo, pero durante estas mismas fechas estuve perdidamente enamorado de ti, aunque digas "No le creo, cómo va a seguir enamorado de mí si ya paso más de un año que no nos vemos", pues aunque no lo creas es así, aprendí a estar solo, pero no pude dejar de sentir algo por ti.</p>
+      <p>Durante ese tiempo seguí extrañándote. Tuve que acostumbrarme a compartir con nuevos compañeros, formar otros grupos y realizar actividades sin aquella amistad a la que estaba acostumbrado. Nada se sentía igual. Muchas veces recordaba los momentos que compartimos y hasta llegaban a salírseme las lágrimas. En ocasiones salía a comer solo porque no tenía con quién hacerlo. Quizás parezcan cosas pequeñas, pero para mí eran recuerdos de cuánto te extrañaba.</p>
+      <p>También quiero recordarte algo: ¿te acuerdas de que alguna vez te comenté que tenía un detalle para tu cumpleaños? Al final decidí no entregártelo. Dentro llevaba una carta, un cuadro con unos lirios, llaveros, pegatinas de lunas y otros pequeños detalles. No era algo demasiado grande, pero lo había preparado con muchísimo cariño. Quería que te gustara y que te sintieras especial. No esperaba que me correspondieras por ello; simplemente quería hacerte feliz.</p>
+      <p>Si alguna vez dudas de cuánto te extrañé, podes preguntarle a Ángel, David, Fátima, Jeffrey o a cualquiera de mis compañeros. Muchos se dieron cuenta de lo mucho que te extrañaba. Bastaba con que alguien mencionara tu nombre para que mi expresión cambiara.</p>
+      <p>Quise verte muchas veces durante este año. Hubo ocasiones en las que pensé en escribirte para invitarte a comer, como acostumbrábamos hacerlo antes, pero nunca encontré el valor para hacerlo.</p>
+      <p>Vale, quiero que sepas que durante casi dos años estuve perdidamente enamorado de ti. Estuve ilusionado con una posibilidad que nunca llegó a convertirse en realidad. Recuerdo que alguna vez me contaste sobre tus experiencias sentimentales anteriores y el miedo que tenías de volver a confiar en alguien. Yo quería demostrarte que no todas las experiencias tienen que terminar de la misma manera. Quería que volvieras a creer en el amor, que te sintieras querida, valorada y amada. Mi intención siempre fue entregarte lo mejor de mí.</p>
+
+      <hr />
+
+      <p>Y aunque haya pasado tanto tiempo, puedo decirte que el amor que sentí y que todavía siento por ti es mucho más grande de lo que imaginas. Nunca pensé que llegaría a enamorarme de alguien de esta manera, pero contigo sucedió. Sin embargo, también he comprendido que no puedo continuar aferrándome a algo que probablemente nunca sucederá.</p>
+      <p>Podría seguir esperando, imaginando posibilidades y guardando este sentimiento, pero no quiero continuar haciéndome daño por algo que solamente existe de mi lado. Para que una historia así pueda suceder, se necesitan dos personas que quieran lo mismo.</p>
+      <p>Por eso he tomado una decisión: quiero dejar este sentimiento atrás. Quiero cerrar esta etapa y comenzar 2027 de una manera diferente. Se viene una nueva etapa en mi vida, voy a comenzar la universidad y quiero hacerlo con la tranquilidad de haber expresado todo aquello que durante tanto tiempo guardé en mi corazón.</p>
+      <p>La verdad, lo que yo sentí por ti y lo que siento por ti es completamente real. Quiero que sepas que estuve dispuesto, y que estaría dispuesto siempre, a entregarte mi amor por completo y a demostrarte que no todos los hombres somos iguales. Yo sí quería hacerte sentir amada siempre, en las buenas, en las malas, en los días buenos, en los días malos y hasta en los días malísimos. Quería acompañarte, apoyarte y demostrarte que podías sentirte verdaderamente amada. Pero nunca me atreví a decírtelo por miedo a perder tu amistad.</p>
+      <p>No quiero que interpretes este mensaje como un reclamo, ni mucho menos como una manera de hacerte cambiar de opinión. Tampoco espero que sientas lo mismo que yo. Si decidís responderme, será completamente tu decisión, y si preferís no hacerlo, también lo voy a respetar.</p>
+      <p>Finalmente, quiero que sepas que estuve y sigo estando, hasta este momento, perdidamente enamorado de una chica tan linda, de alguien que nació un 27 de mayo y que tenía una manera de ser tan única. De alguien a quien llegué a extrañar muchísimo durante 2026 y que, sin siquiera imaginarlo, terminó marcando mi vida por completo.</p>
+      <p>Gracias por haber formado parte de mi historia, por cada momento compartido y por aquella amistad que siempre voy a guardar con muchísimo cariño.</p>
+      <p>Te deseo de todo corazón que te vaya increíble en esta nueva etapa, que disfrutes muchísimo la universidad y que sigas alcanzando cada una de las metas que te propongas. Desde lejos, siempre voy a aplaudir tus logros.</p>
+      <p class="despedida">Gracias por tomarte el tiempo de leer hasta aquí, Vale. Necesitaba decirte todo esto y, después de tanto tiempo, finalmente encontré el valor para hacerlo.<br /><br />Cuídate muchísimo. Y te quiero muchísimo...</p>
+    </article>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const card = document.getElementById('musicCard');
+    const playBtn = document.getElementById('playBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+    const progressWrap = document.getElementById('progressWrap');
+    const progressBar = document.getElementById('progressBar');
+
+    function fmt(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, '0')}`;
+    }
+
+    function syncUI() {
+      const isPlaying = !audio.paused;
+      card.classList.toggle('playing', isPlaying);
+      playBtn.textContent = isPlaying ? '❚❚' : '▶';
+      currentTimeEl.textContent = fmt(audio.currentTime);
+      durationTimeEl.textContent = fmt(audio.duration);
+      if (audio.duration > 0) {
+        progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+      }
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+
+    restartBtn.addEventListener('click', () => {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+    });
+
+    progressWrap.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressWrap.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audio.currentTime = ratio * audio.duration;
+    });
+
+    ['loadedmetadata', 'timeupdate', 'play', 'pause', 'ended'].forEach((ev) => {
+      audio.addEventListener(ev, syncUI);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      audio.play().catch(() => {
+        const unlock = () => {
+          audio.play().catch(() => {});
+          document.removeEventListener('click', unlock);
+          document.removeEventListener('touchstart', unlock);
+        };
+        document.addEventListener('click', unlock, { once: true });
+        document.addEventListener('touchstart', unlock, { once: true });
+      });
+    });
+  </script>
+</body>
+</html>
